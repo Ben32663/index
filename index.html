@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unequal Australia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1a1a1a;
+      background: #fff;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    a { text-decoration: none; }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2.5rem;
+      border-bottom: 0.5px solid #e0e0e0;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1a1a1a;
+    }
+    .nav-logo span { color: #C0392B; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      font-size: 13px;
+      color: #666;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #1a1a1a; }
+
+    /* HERO */
+    .hero {
+      background: #1a1a1a;
+      color: #fff;
+      padding: 6rem 2.5rem 5rem;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #C0392B;
+      margin-bottom: 1.5rem;
+    }
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 6vw, 60px);
+      font-weight: 500;
+      line-height: 1.08;
+      margin-bottom: 1.5rem;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: #C0392B;
+      font-weight: 400;
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: rgba(255,255,255,0.6);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: #C0392B;
+      color: #fff;
+      padding: 0.8rem 2.2rem;
+      border-radius: 2px;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .hero-cta:hover { background: #a93226; }
+
+    /* STATS */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 0.5px solid #e0e0e0;
+    }
+    .stat-item {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      border-right: 0.5px solid #e0e0e0;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-weight: 500;
+      color: #C0392B;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .stat-source {
+      font-size: 10px;
+      color: #aaa;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.5;
+      max-width: 180px;
+      margin: 0 auto;
+    }
+
+    /* SECTION */
+    .section {
+      padding: 4.5rem 2.5rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      max-width: 560px;
+    }
+    .section-body {
+      font-size: 15px;
+      color: #555;
+      max-width: 600px;
+      line-height: 1.8;
+    }
+
+    /* ISSUE CARDS */
+    .issue-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: #e0e0e0;
+      border: 0.5px solid #e0e0e0;
+      margin-top: 2.5rem;
+    }
+    .issue-card {
+      background: #fff;
+      padding: 2rem 1.75rem;
+      transition: background 0.2s;
+    }
+    .issue-card:hover { background: #fafafa; }
+    .issue-icon {
+      font-size: 24px;
+      margin-bottom: 1rem;
+      color: #C0392B;
+    }
+    .issue-name {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.03em;
+    }
+    .issue-desc {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    /* MISSION */
+    .mission {
+      background: #1a1a1a;
+      color: #fff;
+      padding: 5rem 2.5rem;
+    }
+    .mission-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .mission-label {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #C0392B;
+      margin-bottom: 1.75rem;
+    }
+    .mission-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 2rem;
+    }
+    .mission-quote strong {
+      color: #C0392B;
+      font-weight: 400;
+      font-style: normal;
+    }
+    .mission-attr {
+      font-size: 13px;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* ACTION */
+    .action-section {
+      padding: 4.5rem 2.5rem;
+      border-top: 0.5px solid #e0e0e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 3rem;
+      max-width: 960px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    .action-left { flex: 1; min-width: 240px; }
+    .action-right {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      min-width: 240px;
+    }
+    .action-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0.9rem 1.25rem;
+      border: 0.5px solid #e0e0e0;
+      border-radius: 3px;
+      font-size: 14px;
+      color: #1a1a1a;
+      background: #fafafa;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .action-btn:hover { background: #f0f0f0; border-color: #ccc; }
+    .action-btn i { font-size: 18px; color: #C0392B; }
+
+    /* FOOTER */
+    footer {
+      padding: 1.5rem 2.5rem;
+      border-top: 0.5px solid #e0e0e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    footer p { font-size: 12px; color: #aaa; }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      .stats-bar { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; border-bottom: 0.5px solid #e0e0e0; }
+      .issue-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .action-section { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo"><span>Unequal</span> Australia</div>
+    <div class="nav-links">
+      <a href="#problem">The problem</a>
+      <a href="#campaign">Our campaign</a>
+      <a href="#action">Take action</a>
+      <a href="#about">About</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <p class="hero-eyebrow">A campaign to expose systemic racism</p>
+    <h1 class="hero-headline">Racism isn't always loud.<br><em>It's built in.</em></h1>
+    <p class="hero-sub">In hiring, housing, and education, systemic racism shapes millions of Australian lives — while most people never see it happening.</p>
+    <a href="#problem" class="hero-cta">See the evidence</a>
+  </section>
+
+  <div class="stats-bar" id="problem">
+    <div class="stat-item">
+      <div class="stat-num">76%</div>
+      <div class="stat-source">ABC Survey</div>
+      <div class="stat-label">of non-European Australians have experienced racial discrimination</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">56%</div>
+      <div class="stat-source">Amnesty International</div>
+      <div class="stat-label">of non-English speakers face discrimination in educational settings</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">52%</div>
+      <div class="stat-source">Reconciliation Australia</div>
+      <div class="stat-label">of Indigenous Australians experienced racial prejudice in the past 6 months</div>
+    </div>
+  </div>
+
+  <div class="section" id="campaign">
+    <p class="section-label">The problem</p>
+    <h2 class="section-title">Most people don't know it's happening</h2>
+    <p class="section-body">Unlike overt racism, systemic racism operates through structures and institutions rather than individual acts — which makes it easy to overlook if you're not directly affected by it. Unequal Australia is a campaign designed to make the invisible visible.</p>
+    <div class="issue-grid">
+      <div class="issue-card">
+        <div class="issue-icon"><i class="ti ti-building-skyscraper" aria-hidden="true"></i></div>
+        <div class="issue-name">Hiring</div>
+        <div class="issue-desc">Employers systematically disadvantage job seekers from non-European backgrounds — often without realising it.</div>
+      </div>
+      <div class="issue-card">
+        <div class="issue-icon"><i class="ti ti-home" aria-hidden="true"></i></div>
+        <div class="issue-name">Housing</div>
+        <div class="issue-desc">Real estate agents have falsely told non-Indigenous applicants that no rentals are available, while showing properties to others.</div>
+      </div>
+      <div class="issue-card">
+        <div class="issue-icon"><i class="ti ti-school" aria-hidden="true"></i></div>
+        <div class="issue-name">Education</div>
+        <div class="issue-desc">Over half of Australians from non-English speaking backgrounds experience discrimination in educational settings.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mission">
+    <div class="mission-inner">
+      <p class="mission-label">Why we act</p>
+      <p class="mission-quote">"Faith without action is meaningless." Any belief system that does not actively work to dismantle the structures causing suffering is <strong>failing the people it claims to serve.</strong></p>
+      <p class="mission-attr">— Inspired by James Cone, Black Liberation Theology</p>
+    </div>
+  </div>
+
+  <div class="action-section" id="action">
+    <div class="action-left">
+      <p class="section-label">Take action</p>
+      <h2 class="section-title" style="max-width: 300px;">Education is the first step toward change</h2>
+      <p class="section-body" style="max-width: 360px; margin-top: 0.75rem;">If most Australians are unaware of systemic racism in our own institutions, they cannot push for change. Here's where to start.</p>
+    </div>
+    <div class="action-right">
+      <a href="https://www.instagram.com" class="action-btn"><i class="ti ti-brand-instagram" aria-hidden="true"></i> Follow on Instagram</a>
+      <a href="https://www.humanrights.gov.au" class="action-btn"><i class="ti ti-file-text" aria-hidden="true"></i> Sign a petition</a>
+      <a href="https://antar.org.au" class="action-btn"><i class="ti ti-users" aria-hidden="true"></i> Support ANTAR</a>
+      <a href="https://www.aph.gov.au/Senators_and_Members/Members" class="action-btn"><i class="ti ti-mail" aria-hidden="true"></i> Contact your MP</a>
+    </div>
+  </div>
+
+  <footer id="about">
+    <p>© 2025 Unequal Australia. A student awareness campaign.</p>
+    <p>Sources: ABC Survey · Amnesty International · Reconciliation Australia · AHRC</p>
+  </footer>
+
+</body>
+</html>
